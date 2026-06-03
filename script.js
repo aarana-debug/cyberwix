@@ -141,22 +141,40 @@ revealEls.forEach(el => {
 
 
 /* ===========================
-   CONTACT FORM
+   CONTACT FORM — Formspree
    =========================== */
-function handleSubmit(e) {
+async function handleSubmit(e) {
   e.preventDefault();
+  const form    = document.getElementById('contactForm');
   const btn     = document.querySelector('.btn-submit');
   const success = document.getElementById('formSuccess');
-  btn.disabled  = true;
-  btn.querySelector('.btn-text').textContent = 'Sending…';
+  const btnText = btn.querySelector('.btn-text');
 
-  setTimeout(() => {
-    document.getElementById('contactForm').reset();
+  btn.disabled = true;
+  btnText.textContent = 'Sending…';
+
+  try {
+    const res = await fetch('https://formspree.io/f/xqeokqnv', {
+      method:  'POST',
+      headers: { 'Accept': 'application/json' },
+      body:    new FormData(form),
+    });
+
+    if (res.ok) {
+      form.reset();
+      success.classList.add('show');
+      setTimeout(() => success.classList.remove('show'), 6000);
+    } else {
+      const data = await res.json();
+      const msg  = data?.errors?.map(err => err.message).join(', ') || 'Something went wrong. Please try again.';
+      alert(msg);
+    }
+  } catch {
+    alert('Network error — please check your connection and try again.');
+  } finally {
     btn.disabled = false;
-    btn.querySelector('.btn-text').textContent = 'Send Message';
-    success.classList.add('show');
-    setTimeout(() => success.classList.remove('show'), 5000);
-  }, 900);
+    btnText.textContent = 'Send Message';
+  }
 }
 
 
