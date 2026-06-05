@@ -1,99 +1,148 @@
 /* ===========================
-   BEAMS BACKGROUND (hero canvas)
-   Adapted from React component → vanilla JS
-   Colors locked to Cyberwix brand red (hue 0–18°)
+   PCB MOTHERBOARD BACKGROUND
+   Active circuit traces + data bus pulses
    =========================== */
 
-(function initBeams() {
+(function initPCB() {
   const canvas = document.getElementById('hero-canvas');
   if (!canvas) return;
-
   const ctx = canvas.getContext('2d');
-  const BEAM_COUNT = 30;
-  let beams = [];
-  let rafId;
 
-  function createBeam(w, h) {
-    const angle = -35 + Math.random() * 10;
-    return {
-      x:          Math.random() * w * 1.5 - w * 0.25,
-      y:          Math.random() * h * 1.5 - h * 0.25,
-      width:      30 + Math.random() * 60,
-      length:     h * 2.5,
-      angle:      angle,
-      speed:      0.6 + Math.random() * 1.2,
-      opacity:    0.12 + Math.random() * 0.16,
-      hue:        Math.random() * 18,          // 0–18° = brand red range
-      pulse:      Math.random() * Math.PI * 2,
-      pulseSpeed: 0.02 + Math.random() * 0.03,
-    };
-  }
+  const GRID        = 55;
+  const PULSE_COUNT = 22;
+  let W, H, hSegs, vSegs, viaNodes, pulses;
 
-  function resetBeam(beam, index, total) {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    const col = index % 3;
-    const spacing = w / 3;
-    beam.y       = h + 100;
-    beam.x       = col * spacing + spacing / 2 + (Math.random() - 0.5) * spacing * 0.5;
-    beam.width   = 100 + Math.random() * 100;
-    beam.speed   = 0.5 + Math.random() * 0.4;
-    beam.hue     = (index * 18) / total;       // spread across 0–18° range
-    beam.opacity = 0.18 + Math.random() * 0.12;
-    return beam;
-  }
+  function rnd(a, b)    { return a + Math.random() * (b - a); }
+  function rndInt(a, b) { return Math.floor(rnd(a, b + 1)); }
 
-  function drawBeam(beam) {
-    ctx.save();
-    ctx.translate(beam.x, beam.y);
-    ctx.rotate((beam.angle * Math.PI) / 180);
-
-    const po = beam.opacity * (0.8 + Math.sin(beam.pulse) * 0.2);
-    const g  = ctx.createLinearGradient(0, 0, 0, beam.length);
-    g.addColorStop(0,   `hsla(${beam.hue}, 85%, 58%, 0)`);
-    g.addColorStop(0.1, `hsla(${beam.hue}, 85%, 58%, ${po * 0.5})`);
-    g.addColorStop(0.4, `hsla(${beam.hue}, 85%, 58%, ${po})`);
-    g.addColorStop(0.6, `hsla(${beam.hue}, 85%, 58%, ${po})`);
-    g.addColorStop(0.9, `hsla(${beam.hue}, 85%, 58%, ${po * 0.5})`);
-    g.addColorStop(1,   `hsla(${beam.hue}, 85%, 58%, 0)`);
-
-    ctx.fillStyle = g;
-    ctx.fillRect(-beam.width / 2, 0, beam.width, beam.length);
-    ctx.restore();
-  }
-
-  function resize() {
+  function build() {
     const dpr = window.devicePixelRatio || 1;
-    const w   = window.innerWidth;
-    const h   = window.innerHeight;
-    canvas.width        = w * dpr;
-    canvas.height       = h * dpr;
-    canvas.style.width  = w + 'px';
-    canvas.style.height = h + 'px';
-    ctx.scale(dpr, dpr);
-    beams = Array.from({ length: BEAM_COUNT }, () => createBeam(w, h));
-  }
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width        = W * dpr;
+    canvas.height       = H * dpr;
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  function animate() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    ctx.clearRect(0, 0, w, h);
-    ctx.filter = 'blur(35px)';
+    const cols = Math.ceil(W / GRID) + 2;
+    const rows = Math.ceil(H / GRID) + 2;
+    hSegs = []; vSegs = []; viaNodes = [];
 
-    const total = beams.length;
-    beams.forEach((beam, i) => {
-      beam.y     -= beam.speed;
-      beam.pulse += beam.pulseSpeed;
-      if (beam.y + beam.length < -100) resetBeam(beam, i, total);
-      drawBeam(beam);
+    /* horizontal traces */
+    for (let r = 0; r <= rows; r++) {
+      const y = r * GRID;
+      let x = 0;
+      while (x < W + GRID) {
+        if (Math.random() > 0.28) {
+          const len = rndInt(2, 7) * GRID;
+          hSegs.push({ y, x1: x, x2: x + len });
+          x += len;
+        }
+        x += GRID * (Math.random() > 0.5 ? 1 : 0);
+        if (Math.random() > 0.85) x += GRID;
+      }
+    }
+
+    /* vertical traces */
+    for (let c = 0; c <= cols; c++) {
+      const x = c * GRID;
+      let y = 0;
+      while (y < H + GRID) {
+        if (Math.random() > 0.32) {
+          const len = rndInt(2, 6) * GRID;
+          vSegs.push({ x, y1: y, y2: y + len });
+          y += len;
+        }
+        y += GRID * (Math.random() > 0.5 ? 1 : 0);
+        if (Math.random() > 0.8) y += GRID;
+      }
+    }
+
+    /* vias at trace intersections */
+    const hsByY = {};
+    hSegs.forEach(s => { (hsByY[s.y] = hsByY[s.y] || []).push(s); });
+    vSegs.forEach(v => {
+      for (let gy = 0; gy <= rows; gy++) {
+        const y = gy * GRID;
+        if (v.y1 <= y && v.y2 >= y) {
+          (hsByY[y] || []).forEach(h => {
+            if (h.x1 <= v.x && h.x2 >= v.x && Math.random() > 0.35)
+              viaNodes.push({ x: v.x, y, r: 1.5 + Math.random() * 1.5 });
+          });
+        }
+      }
     });
 
-    rafId = requestAnimationFrame(animate);
+    pulses = [];
+    for (let i = 0; i < PULSE_COUNT; i++) spawnPulse();
   }
 
-  resize();
-  window.addEventListener('resize', resize);
-  animate();
+  function spawnPulse() {
+    const useH = Math.random() > 0.45 && hSegs.length;
+    if (useH) {
+      const s = hSegs[rndInt(0, hSegs.length - 1)];
+      const r = Math.random() > 0.5;
+      pulses.push({ x: r ? s.x1 : s.x2, y: s.y, dx: r ? 1 : -1, dy: 0,
+        endX: r ? s.x2 : s.x1, endY: s.y,
+        trail: [], maxTrail: rndInt(12, 28), speed: rnd(1.2, 2.8), alpha: rnd(0.65, 1) });
+    } else if (vSegs.length) {
+      const s = vSegs[rndInt(0, vSegs.length - 1)];
+      const d = Math.random() > 0.5;
+      pulses.push({ x: s.x, y: d ? s.y1 : s.y2, dx: 0, dy: d ? 1 : -1,
+        endX: s.x, endY: d ? s.y2 : s.y1,
+        trail: [], maxTrail: rndInt(12, 28), speed: rnd(1.2, 2.8), alpha: rnd(0.65, 1) });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    /* dim traces */
+    ctx.lineWidth    = 1;
+    ctx.strokeStyle  = 'rgba(212,43,43,0.07)';
+    hSegs.forEach(s => { ctx.beginPath(); ctx.moveTo(s.x1, s.y); ctx.lineTo(s.x2, s.y); ctx.stroke(); });
+    vSegs.forEach(s => { ctx.beginPath(); ctx.moveTo(s.x, s.y1); ctx.lineTo(s.x, s.y2); ctx.stroke(); });
+
+    /* vias */
+    viaNodes.forEach(v => {
+      ctx.beginPath(); ctx.arc(v.x, v.y, v.r, 0, Math.PI * 2);
+      ctx.fillStyle   = 'rgba(212,43,43,0.18)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(212,43,43,0.25)'; ctx.lineWidth = 0.5; ctx.stroke();
+    });
+
+    /* pulse trails + heads */
+    pulses.forEach(p => {
+      p.trail.forEach((pt, i) => {
+        const t = (i + 1) / p.trail.length;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212,43,43,${t * 0.35 * p.alpha})`; ctx.fill();
+      });
+      ctx.shadowColor = '#D42B2B'; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,100,80,${p.alpha})`; ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+
+    /* update pulses */
+    for (let i = pulses.length - 1; i >= 0; i--) {
+      const p = pulses[i];
+      p.trail.push({ x: p.x, y: p.y });
+      if (p.trail.length > p.maxTrail) p.trail.shift();
+      p.x += p.dx * p.speed;
+      p.y += p.dy * p.speed;
+      const done = (p.dx > 0 && p.x >= p.endX) || (p.dx < 0 && p.x <= p.endX) ||
+                   (p.dy > 0 && p.y >= p.endY) || (p.dy < 0 && p.y <= p.endY);
+      if (done) { pulses.splice(i, 1); spawnPulse(); }
+    }
+    while (pulses.length < PULSE_COUNT) spawnPulse();
+
+    requestAnimationFrame(draw);
+  }
+
+  build();
+  window.addEventListener('resize', build);
+  draw();
 })();
 
 
