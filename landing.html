@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get a Free Website Quote — Cyberwix</title>
+  <meta name="description" content="Get a free custom website quote from Cyberwix. We build hand-coded websites, logos, and manage your Google Business profile. Starting at $200." />
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- Open Graph (used by FB/IG ad previews) -->
+  <meta property="og:title" content="Get a Free Custom Website Quote — Cyberwix" />
+  <meta property="og:description" content="Custom websites starting at $200. Hand-coded for your industry. Get a free quote today." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cyberwix.com/landing.html" />
+  <meta property="og:image" content="https://cyberwix.com/Cyberwix%20brand%20logo.png" />
+  <!-- Meta Pixel -->
+  <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '258019908176394'); fbq('track', 'PageView');</script>
+  <noscript><img height="1" width="1" src="https://www.facebook.com/tr?id=258019908176394&ev=PageView&noscript=1"/></noscript>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ─── LANDING-PAGE OVERRIDES ─── */
+
+    body { overflow-x: hidden; }
+
+    /* Slim top bar (replaces full navbar) */
+    .lp-topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .lp-topbar .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .lp-topbar .logo-mark { height: 32px; width: auto; }
+    .lp-topbar .logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.1em;
+    }
+
+    .lp-phone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ebebeb;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid rgba(212,43,43,0.35);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .lp-phone:hover { background: rgba(212,43,43,0.12); border-color: #D42B2B; }
+    .lp-phone svg { color: #D42B2B; flex-shrink: 0; }
+
+    /* ─── HERO / FORM SPLIT ─── */
+    .lp-hero {
+      position: relative;
+      min-height: 100vh;
+      padding-top: 72px;
+      display: flex;
+      align-items: center;
+    }
+
+    .lp-hero-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .lp-hero-bg canvas { position: absolute; inset: 0; }
+    .lp-hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,43,43,0.06) 0%, transparent 70%);
+    }
+
+    .lp-split {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* Left copy */
+    .lp-copy { padding-top: 16px; }
+
+    .lp-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ff5252;
+      background: rgba(212,43,43,0.1);
+      border: 1px solid rgba(212,43,43,0.28);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+    }
+    .lp-eyebrow-dot {
+      width: 6px; height: 6px;
+      background: #D42B2B;
+      border-radius: 50%;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .lp-h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .lp-sub {
+      font-size: 1.05rem;
+      color: #888;
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    /* Benefit list */
+    .lp-benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .lp-benefit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.97rem;
+      color: #ccc;
+    }
+    .lp-benefit-icon {
+      width: 22px; height: 22px;
+      background: rgba(212,43,43,0.15);
+      border: 1px solid rgba(212,43,43,0.3);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .lp-benefit-icon svg { color: #D42B2B; }
+
+    /* Trust badges row */
+    .lp-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .lp-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #aaa;
+    }
+    .lp-badge svg { color: #D42B2B; }
+
+    /* ─── FORM CARD ─── */
+    .lp-form-card {
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 0 60px rgba(212,43,43,0.1), 0 20px 60px rgba(0,0,0,0.5);
+      position: sticky;
+      top: 88px;
+    }
+
+    .lp-form-card h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .lp-form-card .lp-form-sub {
+      font-size: 0.85rem;
+      color: #777;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .lp-field {
+      margin-bottom: 14px;
+    }
+    .lp-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #aaa;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .lp-field input,
+    .lp-field select,
+    .lp-field textarea {
+      width: 100%;
+      background: #161616;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 9px;
+      padding: 12px 14px;
+      color: #ebebeb;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+    .lp-field input::placeholder,
+    .lp-field textarea::placeholder { color: #555; }
+    .lp-field input:focus,
+    .lp-field select:focus,
+    .lp-field textarea:focus {
+      border-color: rgba(212,43,43,0.55);
+      box-shadow: 0 0 0 3px rgba(212,43,43,0.1);
+    }
+    .lp-field select option { background: #161616; }
+    .lp-field textarea { resize: vertical; min-height: 80px; }
+
+    .lp-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .lp-submit {
+      width: 100%;
+      background: #D42B2B;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 15px 24px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.22s ease;
+      letter-spacing: 0.01em;
+    }
+    .lp-submit:hover { background: #b52020; transform: translateY(-1px); box-shadow: 0 8px 30px rgba(212,43,43,0.38); }
+    .lp-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .lp-privacy {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #555;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .lp-success {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.3);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #22c55e;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    .lp-success.show { display: flex; }
+
+    /* ─── SOCIAL PROOF STRIP ─── */
+    .lp-proof {
+      position: relative;
+      z-index: 10;
+      padding: 60px 24px;
+      background: rgba(17,17,17,0.85);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .lp-proof-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .lp-proof-label {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 32px;
+    }
+    .lp-stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+    .lp-stat-box {
+      background: #111;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .lp-stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .lp-stat-num span { color: #D42B2B; }
+    .lp-stat-lbl { font-size: 0.82rem; color: #666; font-weight: 500; }
+
+    /* Portfolio grid */
+    .lp-portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .lp-port-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #161616;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .lp-port-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(212,43,43,0.15); }
+    .lp-port-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .lp-port-info {
+      padding: 14px 16px;
+    }
+    .lp-port-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ddd;
+      margin-bottom: 3px;
+    }
+    .lp-port-tag {
+      font-size: 0.73rem;
+      color: #666;
+    }
+
+    /* ─── REVIEWS ─── */
+    .lp-reviews {
+      position: relative;
+      z-index: 10;
+      padding: 60px 24px;
+    }
+    .lp-reviews-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .lp-reviews h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 40px;
+    }
+    .lp-reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .lp-review-card {
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .lp-stars {
+      color: #facc15;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+    .lp-review-text {
+      font-size: 0.92rem;
+      color: #bbb;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .lp-reviewer {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #777;
+    }
+
+    /* ─── BOTTOM CTA BAND ─── */
+    .lp-cta-band {
+      position: relative;
+      z-index: 10;
+      padding: 64px 24px;
+      text-align: center;
+      background: rgba(212,43,43,0.06);
+      border-top: 1px solid rgba(212,43,43,0.15);
+      border-bottom: 1px solid rgba(212,43,43,0.15);
+    }
+    .lp-cta-band h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .lp-cta-band p {
+      font-size: 1rem;
+      color: #888;
+      margin-bottom: 32px;
+    }
+    .lp-cta-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── FOOTER ─── */
+    .lp-footer {
+      position: relative;
+      z-index: 10;
+      padding: 28px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .lp-footer p {
+      font-size: 0.78rem;
+      color: #444;
+    }
+    .lp-footer a { color: #666; }
+    .lp-footer a:hover { color: #D42B2B; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 860px) {
+      .lp-split {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 32px 20px 48px;
+      }
+      .lp-form-card { position: static; }
+      .lp-stats-row { grid-template-columns: repeat(2, 1fr); }
+      .lp-portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .lp-reviews-grid { grid-template-columns: 1fr; }
+      .lp-field-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .lp-portfolio-grid { grid-template-columns: 1fr; }
+      .lp-stats-row { grid-template-columns: 1fr 1fr; }
+      .lp-form-card { padding: 28px 20px; }
+      .lp-h1 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="lp-topbar">
+    <a href="https://cyberwix.com" class="logo">
+      <svg class="logo-mark" viewBox="0 0 68 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M 38.1,44.9 A 22,22 0 1 1 38.1,11.1" stroke="#D42B2B" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M 32.4,38 A 13,13 0 1 1 32.4,18" stroke="#D42B2B" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="37.5" y1="11.1" x2="49" y2="11.1" stroke="#D42B2B" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="53" cy="11.1" r="3.5" fill="#D42B2B"/>
+        <line x1="37" y1="28" x2="56" y2="28" stroke="#D42B2B" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="60" cy="28" r="3.5" fill="#D42B2B"/>
+        <line x1="37.5" y1="44.9" x2="49" y2="44.9" stroke="#D42B2B" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="53" cy="44.9" r="3.5" fill="#D42B2B"/>
+      </svg>
+      <span class="logo-text">CYBERWIX</span>
+    </a>
+    <a href="tel:9098029107" class="lp-phone">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      (909) 802-9107
+    </a>
+  </header>
+
+  <!-- HERO + FORM SPLIT -->
+  <section class="lp-hero">
+    <div class="lp-hero-bg">
+      <canvas id="hero-canvas"></canvas>
+    </div>
+
+    <div class="lp-split">
+
+      <!-- LEFT: Copy -->
+      <div class="lp-copy">
+        <div class="lp-eyebrow">
+          <span class="lp-eyebrow-dot"></span>
+          Free Quote — No Commitment
+        </div>
+
+        <h1 class="lp-h1">
+          A Website That<br />
+          <span class="gradient-text">Actually Gets You Clients</span>
+        </h1>
+
+        <p class="lp-sub">
+          Hand-coded, custom websites built for your industry. We handle the design, code, logo, and Google Business — you focus on running your business.
+        </p>
+
+        <div class="lp-benefits">
+          <div class="lp-benefit">
+            <div class="lp-benefit-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Custom-programmed — no templates, no page builders
+          </div>
+          <div class="lp-benefit">
+            <div class="lp-benefit-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Logo + branding included in every package
+          </div>
+          <div class="lp-benefit">
+            <div class="lp-benefit-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Google Business management &amp; review responses
+          </div>
+          <div class="lp-benefit">
+            <div class="lp-benefit-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Websites starting at $200 — no hidden fees
+          </div>
+          <div class="lp-benefit">
+            <div class="lp-benefit-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Fast turnaround — live in days, not months
+          </div>
+        </div>
+
+        <div class="lp-badges">
+          <div class="lp-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            No Contracts
+          </div>
+          <div class="lp-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            100% Custom Code
+          </div>
+          <div class="lp-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Fast Delivery
+          </div>
+          <div class="lp-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Serving All US
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Lead Form -->
+      <div class="lp-form-card">
+        <h2>Get Your Free Quote</h2>
+        <p class="lp-form-sub">Fill out the form — we'll respond within 24 hours with a custom plan and price estimate.</p>
+
+        <form id="leadForm" onsubmit="handleLead(event)">
+          <input type="hidden" name="_subject" value="New Lead — Cyberwix Landing Page" />
+          <input type="hidden" name="source" value="facebook-instagram-ad" />
+
+          <div class="lp-field-row">
+            <div class="lp-field">
+              <label for="lead-name">Your Name *</label>
+              <input type="text" id="lead-name" name="name" placeholder="John Smith" required />
+            </div>
+            <div class="lp-field">
+              <label for="lead-phone">Phone *</label>
+              <input type="tel" id="lead-phone" name="phone" placeholder="(909) 000-0000" required />
+            </div>
+          </div>
+
+          <div class="lp-field">
+            <label for="lead-email">Email Address *</label>
+            <input type="email" id="lead-email" name="email" placeholder="you@yourbusiness.com" required />
+          </div>
+
+          <div class="lp-field">
+            <label for="lead-biz">Business Name</label>
+            <input type="text" id="lead-biz" name="business" placeholder="Your Business Name" />
+          </div>
+
+          <div class="lp-field">
+            <label for="lead-service">What do you need?</label>
+            <select id="lead-service" name="service">
+              <option value="" disabled selected>Select a service…</option>
+              <option value="website">Website Design</option>
+              <option value="logo">Logo &amp; Branding</option>
+              <option value="google">Google Business Management</option>
+              <option value="website+logo">Website + Logo (Bundle)</option>
+              <option value="all">All Services</option>
+              <option value="not-sure">Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="lp-field">
+            <label for="lead-budget">Your Budget</label>
+            <select id="lead-budget" name="budget">
+              <option value="" disabled selected>Select a range…</option>
+              <option value="starter">Starter — $200 one-time + $25/mo</option>
+              <option value="200-500">$200 – $500</option>
+              <option value="500-1000">$500 – $1,000</option>
+              <option value="1000+">$1,000+</option>
+              <option value="unsure">Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="lp-field">
+            <label for="lead-msg">Tell us about your business <span style="color:#555;font-weight:400;text-transform:none">(optional)</span></label>
+            <textarea id="lead-msg" name="message" placeholder="What industry are you in? What's your current website situation?"></textarea>
+          </div>
+
+          <button type="submit" class="lp-submit" id="leadBtn">
+            <span class="lp-btn-text">Get My Free Quote</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+          <p class="lp-privacy">
+            We respect your privacy. No spam, ever.<br />
+            By submitting you agree to be contacted about your quote.
+          </p>
+        </form>
+
+        <div class="lp-success" id="leadSuccess">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Got it! We'll be in touch within 24 hours.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STATS + PORTFOLIO PROOF -->
+  <section class="lp-proof">
+    <div class="lp-proof-inner">
+      <p class="lp-proof-label">Real results for real businesses</p>
+
+      <div class="lp-stats-row">
+        <div class="lp-stat-box">
+          <div class="lp-stat-num">100<span>%</span></div>
+          <div class="lp-stat-lbl">Custom Code</div>
+        </div>
+        <div class="lp-stat-box">
+          <div class="lp-stat-num"><span>$</span>200</div>
+          <div class="lp-stat-lbl">Starting Price</div>
+        </div>
+        <div class="lp-stat-box">
+          <div class="lp-stat-num">3<span>+</span></div>
+          <div class="lp-stat-lbl">Industries Served</div>
+        </div>
+        <div class="lp-stat-box">
+          <div class="lp-stat-num">24<span>hr</span></div>
+          <div class="lp-stat-lbl">Quote Response</div>
+        </div>
+      </div>
+
+      <div class="lp-portfolio-grid">
+        <div class="lp-port-card">
+          <img src="slide-marrache.png" alt="Marrache Consulting website" class="lp-port-img" loading="lazy" />
+          <div class="lp-port-info">
+            <div class="lp-port-name">Marrache Consulting</div>
+            <div class="lp-port-tag">Consulting &amp; Professional Services</div>
+          </div>
+        </div>
+        <div class="lp-port-card">
+          <img src="slide-gshop.png" alt="G-Shop Barbershop website" class="lp-port-img" loading="lazy" />
+          <div class="lp-port-info">
+            <div class="lp-port-name">G-Shop Barbershop</div>
+            <div class="lp-port-tag">Beauty &amp; Personal Care</div>
+          </div>
+        </div>
+        <div class="lp-port-card">
+          <img src="slide-sandoval.png" alt="Sandoval Roofing website" class="lp-port-img" loading="lazy" />
+          <div class="lp-port-info">
+            <div class="lp-port-name">Sandoval Roofing</div>
+            <div class="lp-port-tag">Contractors &amp; Home Services</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="lp-reviews">
+    <div class="lp-reviews-inner">
+      <h2>What Our Clients Say</h2>
+      <div class="lp-reviews-grid">
+        <div class="lp-review-card">
+          <div class="lp-stars">★★★★★</div>
+          <p class="lp-review-text">"Cyberwix transformed our online presence completely. The site they built looks incredible and we've had so many new clients say they found us on Google."</p>
+          <div class="lp-reviewer">— Michael R., Consulting</div>
+        </div>
+        <div class="lp-review-card">
+          <div class="lp-stars">★★★★★</div>
+          <p class="lp-review-text">"We went from zero online presence to a full website and Google Business profile in under a week. Bookings have doubled since launch."</p>
+          <div class="lp-reviewer">— G-Shop Barbershop</div>
+        </div>
+        <div class="lp-review-card">
+          <div class="lp-stars">★★★★★</div>
+          <p class="lp-review-text">"The site looks way more professional than anything a competitor has around here. The process was super easy — they handled everything."</p>
+          <div class="lp-reviewer">— Sandoval Roofing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <section class="lp-cta-band">
+    <h2>Ready to grow your business online?</h2>
+    <p>Spots fill up fast — get your free quote today and we'll have a plan ready within 24 hours.</p>
+    <div class="lp-cta-actions">
+      <a href="#leadForm" class="btn-primary btn-large" onclick="document.getElementById('lead-name').focus()">Get a Free Quote</a>
+      <a href="tel:9098029107" class="btn-ghost btn-large">Call (909) 802-9107</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="lp-footer">
+    <p>&copy; 2025 Cyberwix · <a href="https://cyberwix.com">cyberwix.com</a> · <a href="mailto:aarana@cyberwix.com">aarana@cyberwix.com</a> · <a href="tel:9098029107">(909) 802-9107</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    async function handleLead(e) {
+      e.preventDefault();
+      const form    = document.getElementById('leadForm');
+      const btn     = document.getElementById('leadBtn');
+      const success = document.getElementById('leadSuccess');
+      const btnText = btn.querySelector('.lp-btn-text');
+
+      btn.disabled = true;
+      btnText.textContent = 'Sending…';
+
+      try {
+        const res = await fetch('https://formspree.io/f/xqeokqnv', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form),
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          success.classList.add('show');
+          // Fire Meta Pixel Lead event
+          if (typeof fbq !== 'undefined') {
+            fbq('track', 'Lead', {
+              content_name: 'Landing Page Lead Form',
+              value: 200,
+              currency: 'USD'
+            });
+          }
+        } else {
+          const data = await res.json();
+          const msg = data?.errors?.map(err => err.message).join(', ') || 'Something went wrong. Please try again.';
+          alert(msg);
+          btn.disabled = false;
+          btnText.textContent = 'Get My Free Quote';
+        }
+      } catch {
+        alert('Network error — please check your connection and try again.');
+        btn.disabled = false;
+        btnText.textContent = 'Get My Free Quote';
+      }
+    }
+
+    // Smooth scroll the "Get a Free Quote" bottom CTA into the form
+    document.querySelector('.lp-cta-band .btn-primary').addEventListener('click', function(e) {
+      e.preventDefault();
+      const card = document.querySelector('.lp-form-card');
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => document.getElementById('lead-name').focus(), 600);
+    });
+  </script>
+</body>
+</html>
